@@ -1200,3 +1200,47 @@ a:focus-visible {
     outline: 3px solid #fca5a5;
     outline-offset: 2px;
 }
+
+/* Catálogo administrativo de diseños de tazas. */
+#listado-disenos-tazas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+}
+
+.tarjeta-diseno-taza {
+    overflow: hidden;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+}
+
+.tarjeta-diseno-taza img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    padding: 12px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.tarjeta-diseno-taza h3 {
+    margin: 16px 16px 8px;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-diseno-taza p {
+    margin: 0 16px 18px;
+    color: var(--color-texto-suave);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.estado-disenos-tazas {
+    grid-column: 1 / -1;
+}
+
+#seccion-tazas .vista-previa-imagen img {
+    object-fit: contain;
+    background: #fff;
+}

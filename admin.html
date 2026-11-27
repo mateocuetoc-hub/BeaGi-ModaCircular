@@ -101,6 +101,10 @@
                     Categorías
                 </button>
 
+                <button type="button" data-seccion="tazas">
+                    Diseños de tazas
+                </button>
+
                 <button type="button" data-seccion="pedidos">
                     Pedidos
                 </button>
@@ -420,6 +424,95 @@
                 </section>
 
                 <section
+                    id="seccion-tazas"
+                    class="seccion-admin"
+                    data-contenido-seccion="tazas"
+                    aria-labelledby="titulo-tazas"
+                    hidden
+                >
+                    <header class="encabezado-seccion">
+                        <div>
+                            <span class="seccion-etiqueta">Sublimación</span>
+                            <h2 id="titulo-tazas">Diseños de tazas</h2>
+                            <p>
+                                Sube un diseño para mostrarlo en el catálogo.
+                            </p>
+                        </div>
+                    </header>
+
+                    <form
+                        id="formulario-diseno-taza"
+                        class="formulario-producto tarjeta-formulario-producto"
+                        method="post"
+                        enctype="multipart/form-data"
+                    >
+                        <div class="campo">
+                            <label for="taza-nombre">Nombre del diseño</label>
+                            <input
+                                id="taza-nombre"
+                                name="nombre"
+                                type="text"
+                                maxlength="120"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="taza-descripcion">
+                                Descripción
+                                <span class="campo-opcional">(opcional)</span>
+                            </label>
+                            <textarea
+                                id="taza-descripcion"
+                                name="descripcion"
+                                maxlength="500"
+                                rows="3"
+                            ></textarea>
+                        </div>
+
+                        <div class="imagenes-producto">
+                            <label for="taza-imagen">Imagen del diseño</label>
+                            <input
+                                id="taza-imagen"
+                                name="imagen"
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                aria-describedby="ayuda-taza-imagen"
+                                required
+                            >
+                            <p id="ayuda-taza-imagen">
+                                JPG, PNG o WebP. Tamaño máximo: 8 MB.
+                            </p>
+
+                            <div
+                                id="vista-previa-diseno-taza"
+                                class="vista-previa-imagenes-producto"
+                            ></div>
+                        </div>
+
+                        <div class="acciones-formulario-producto">
+                            <button
+                                id="boton-publicar-diseno"
+                                class="boton-guardar-producto"
+                                type="submit"
+                                disabled
+                            >
+                                Publicar diseño
+                            </button>
+                        </div>
+
+                        <p
+                            id="mensaje-diseno-taza"
+                            class="mensaje-formulario-producto"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+                    </form>
+
+                    <div id="listado-disenos-tazas"></div>
+                </section>
+
+                <section
                     id="seccion-categorias"
                     class="seccion-admin"
                     data-contenido-seccion="categorias"
@@ -454,6 +547,7 @@
     </main>
 
     <script src="js/config.js"></script>
+    <script src="js/admin-tazas.js"></script>
     <script src="js/admin.js"></script>
 </body>
 </html>
