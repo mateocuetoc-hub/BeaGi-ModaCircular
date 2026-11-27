@@ -1735,6 +1735,11 @@ const mobilePagesConfig = [
         selectors: ["#polerones"],
     },
     {
+        id: "tazas",
+        label: "Tazas",
+        selectors: ["#tazas"],
+    },
+    {
         id: "inicio",
         label: "Inicio",
         selectors: [
@@ -1767,6 +1772,7 @@ function esVistaMovilBeaGi() {
 }
 
 function obtenerPaginaPorHash(hash) {
+    if (hash === "#tazas") return "tazas";
     if (hash === "#polerones") return "polerones";
 
     const limpio = hash.replace("#", "");
@@ -1939,6 +1945,7 @@ function configurarModoAppMovil() {
                 lives: "#lives-tiktok",
                 preguntas: "#preguntas-frecuentes",
                 polerones: "#polerones",
+                tazas: "#tazas",
             };
             navegarMovil(hashes[boton.dataset.mobilePage]);
         });
@@ -2014,6 +2021,10 @@ const desktopPagesConfig = [
         selectors: ["#polerones"],
     },
     {
+        id: "tazas",
+        selectors: ["#tazas"],
+    },
+    {
         id: "inicio",
         selectors: [
             "#inicio",
@@ -2043,6 +2054,7 @@ function esVistaEscritorioBeaGi() {
 }
 
 function obtenerVistaEscritorioPorHash(hash) {
+    if (hash === "#tazas") return "tazas";
     if (hash === "#polerones") return "polerones";
 
     const id = hash.replace("#", "");

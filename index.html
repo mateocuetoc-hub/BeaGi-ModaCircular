@@ -33,6 +33,7 @@
     <meta name="twitter:image:alt" content="Puño blanco de encaje confeccionado por BeaGi.">
 
     <link rel="stylesheet" href="css/style-v2.css">
+    <link rel="stylesheet" href="css/tazas.css">
 </head>
 <body>
 
@@ -49,6 +50,7 @@
                 <li class="nav-inicio"><a href="#inicio">Inicio</a></li>
                 <li><a href="#catalogo">Abrigos</a></li>
                 <li><a href="#confecciones">Confecciones</a></li>
+                <li><a href="#tazas">Tazas</a></li>
                 <li class="nav-lives-desktop"><a href="#lives-tiktok">Lives</a></li>
                 <li><a href="#nosotros">Nosotras</a></li>
                 <li><a href="#contacto">Contacto</a></li>
@@ -471,6 +473,50 @@
         <div class="productos" id="contenedor-productos"></div>
     </section>
 
+    <section
+        id="tazas"
+        class="tazas-seccion"
+        aria-labelledby="titulo-tazas"
+    >
+        <header class="seccion-header">
+            <span class="etiqueta-seccion">Sublimación BeaGi</span>
+            <h2 id="titulo-tazas">Tazas con tu estilo</h2>
+            <p>
+                Explora nuestros diseños y consulta por tu taza personalizada.
+            </p>
+        </header>
+
+        <div class="tazas-controles">
+            <div class="tazas-campo">
+                <label for="buscador-tazas">Buscar un diseño</label>
+                <input
+                    id="buscador-tazas"
+                    type="search"
+                    placeholder="Escribe un nombre o tema…"
+                    aria-controls="catalogo-tazas"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button
+                id="actualizar-tazas"
+                class="btn-secundario"
+                type="button"
+            >
+                Actualizar
+            </button>
+        </div>
+
+        <p
+            id="estado-tazas"
+            class="tazas-estado"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+        <div id="catalogo-tazas" class="tazas-grid"></div>
+    </section>
+
     <section id="nosotros" class="nosotros">
         <h2>Sobre BeaGi ModaCircular</h2>
         <p>
@@ -875,6 +921,7 @@
     <script src="js/productos.js"></script>
     <script src="js/confecciones.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/tazas.js"></script>
     <script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
