@@ -34,6 +34,7 @@
 
     <link rel="stylesheet" href="css/style-v2.css">
     <link rel="stylesheet" href="css/tazas.css">
+    <link rel="stylesheet" href="css/personalizador-tazas.css">
 </head>
 <body>
 
@@ -485,6 +486,190 @@
                 Explora nuestros diseños y consulta por tu taza personalizada.
             </p>
         </header>
+        <section
+            id="personalizador-taza"
+            class="personalizador-taza"
+            aria-labelledby="titulo-personalizador"
+        >
+            <div class="personalizador-vista">
+                <svg
+                    viewBox="0 0 640 440"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-labelledby="personalizador-svg-titulo"
+                >
+                    <title id="personalizador-svg-titulo">
+                        Vista previa del diseño sobre una taza blanca
+                    </title>
+
+                    <defs>
+                        <linearGradient id="personalizador-ceramica">
+                            <stop offset="0" stop-color="#dedfdf"/>
+                            <stop offset=".25" stop-color="#ffffff"/>
+                            <stop offset=".65" stop-color="#fafafa"/>
+                            <stop offset="1" stop-color="#d4d8db"/>
+                        </linearGradient>
+
+                        <linearGradient id="personalizador-brillo">
+                            <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/>
+                            <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+                            <stop offset="1" stop-color="#000000" stop-opacity=".12"/>
+                        </linearGradient>
+
+                        <path
+                            id="personalizador-cuerpo"
+                            d="M160 115 H440 L425 324 Q300 366 175 324 Z"
+                        />
+
+                        <clipPath id="personalizador-area">
+                            <path d="M188 158 H412 L404 309 Q300 329 196 309 Z"/>
+                        </clipPath>
+                    </defs>
+
+                    <ellipse
+                        cx="330" cy="371" rx="184" ry="20"
+                        fill="#5a1f2a" opacity=".12"
+                    />
+
+                    <path
+                        d="M432 145 C540 123 560 181 543 242
+                           C529 288 487 305 431 288
+                           L433 256 C472 268 501 258 513 223
+                           C525 185 510 162 438 174 Z"
+                        fill="#f5f5f4"
+                        stroke="#d4d1cc"
+                        stroke-width="3"
+                    />
+
+                    <use
+                        href="#personalizador-cuerpo"
+                        fill="url(#personalizador-ceramica)"
+                        stroke="#d4d1cc"
+                        stroke-width="2"
+                    />
+
+                    <g clip-path="url(#personalizador-area)">
+                        <image
+                            id="personalizador-foto"
+                            x="188" y="158"
+                            width="224" height="160"
+                            preserveAspectRatio="xMidYMid meet"
+                        />
+
+                        <text
+                            id="personalizador-placeholder"
+                            x="300" y="240"
+                            text-anchor="middle"
+                            fill="#746663"
+                            font-family="Arial, sans-serif"
+                            font-size="17"
+                        >
+                            Tu diseño aquí
+                        </text>
+                    </g>
+
+                    <use
+                        href="#personalizador-cuerpo"
+                        fill="url(#personalizador-brillo)"
+                    />
+
+                    <ellipse
+                        cx="300" cy="115" rx="140" ry="23"
+                        fill="#f6f5f3"
+                        stroke="#d4d1cc"
+                        stroke-width="2"
+                    />
+
+                    <ellipse
+                        cx="300" cy="115" rx="124" ry="15"
+                        fill="#d9d9d7"
+                    />
+                </svg>
+            </div>
+
+            <div class="personalizador-controles">
+                <h3 id="titulo-personalizador">Personaliza tu taza</h3>
+                <p>
+                    Sube tu foto o pulsa «Probar en taza» en un diseño
+                    del catálogo.
+                </p>
+
+                <label for="personalizador-archivo">Seleccionar una foto</label>
+                <input
+                    id="personalizador-archivo"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    aria-describedby="personalizador-ayuda"
+                >
+                <small id="personalizador-ayuda">
+                    JPG, PNG o WebP. Hasta 8 MB.
+                </small>
+
+                <fieldset id="personalizador-ajustes" disabled>
+                    <legend>Ajustar imagen</legend>
+
+                    <label class="personalizador-rango">
+                        Tamaño
+                        <output
+                            id="personalizador-porcentaje"
+                            for="personalizador-escala"
+                        >100%</output>
+                        <input
+                            id="personalizador-escala"
+                            type="range"
+                            min="0.5" max="3" step="0.05" value="1"
+                        >
+                    </label>
+
+                    <label class="personalizador-rango">
+                        Posición horizontal
+                        <input
+                            id="personalizador-horizontal"
+                            type="range"
+                            min="-50" max="50" step="1" value="0"
+                        >
+                    </label>
+
+                    <label class="personalizador-rango">
+                        Posición vertical
+                        <input
+                            id="personalizador-vertical"
+                            type="range"
+                            min="-50" max="50" step="1" value="0"
+                        >
+                    </label>
+
+                    <div class="personalizador-botones">
+                        <button
+                            id="personalizador-restablecer"
+                            class="btn-secundario"
+                            type="button"
+                        >
+                            Restablecer
+                        </button>
+                        <button
+                            id="personalizador-quitar"
+                            class="btn-secundario"
+                            type="button"
+                        >
+                            Quitar imagen
+                        </button>
+                    </div>
+                </fieldset>
+
+                <p
+                    id="personalizador-mensaje"
+                    class="personalizador-mensaje"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <small>
+                    Vista previa orientativa. Revisaremos contigo el diseño
+                    antes de imprimir.
+                </small>
+            </div>
+        </section>
 
         <div class="tazas-controles">
             <div class="tazas-campo">
@@ -921,6 +1106,7 @@
     <script src="js/productos.js"></script>
     <script src="js/confecciones.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/personalizador-tazas.js"></script>
     <script src="js/tazas.js"></script>
     <script async src="https://www.tiktok.com/embed.js"></script>
 </body>

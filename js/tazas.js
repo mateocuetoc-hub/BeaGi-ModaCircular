@@ -57,6 +57,19 @@
         const acciones = document.createElement("div");
         acciones.className = "taza-acciones";
 
+        const probar = document.createElement("button");
+        probar.type = "button";
+        probar.className = "btn-principal taza-probar";
+        probar.textContent = "Probar en taza";
+
+        probar.addEventListener("click", () => {
+            document.dispatchEvent(new CustomEvent("beagi:probar-taza", {
+                detail: diseno
+            }));
+        });
+
+        acciones.append(probar);
+
         const ver = document.createElement("a");
         ver.className = "btn-secundario";
         ver.href = diseno.imagenUrl;

@@ -1,0 +1,93 @@
+/* Vista previa y ajustes del diseño sobre la taza. */
+.personalizador-taza {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+    margin: 32px 0 48px;
+    padding: clamp(16px, 3vw, 32px);
+    border: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+}
+
+.personalizador-vista {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 300px;
+    border: 1px solid var(--color-borde);
+    background: radial-gradient(ellipse at center, #fff, var(--color-crema));
+}
+
+.personalizador-vista svg {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+}
+
+.personalizador-controles {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    gap: 14px;
+}
+
+.personalizador-controles input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-borde);
+}
+
+.personalizador-controles fieldset {
+    display: grid;
+    min-width: 0;
+    gap: 14px;
+    margin: 0;
+    padding: 16px 0;
+    border: 0;
+}
+
+.personalizador-controles fieldset:disabled {
+    opacity: 0.55;
+}
+
+.personalizador-controles legend {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.personalizador-rango {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+}
+
+.personalizador-rango input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--color-vino);
+}
+
+.personalizador-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.personalizador-mensaje {
+    min-height: 24px;
+}
+
+.personalizador-mensaje.es-error {
+    color: #a32f34;
+}
+
+.taza-probar {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .personalizador-taza {
+        grid-template-columns: 1fr;
+    }
+}
