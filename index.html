@@ -708,6 +708,83 @@
                     Vista previa orientativa. Revisaremos contigo el diseño
                     antes de imprimir.
                 </small>
+
+                <form
+                    id="solicitud-taza-form"
+                    class="solicitud-taza"
+                    aria-labelledby="solicitud-taza-titulo"
+                >
+                    <h4 id="solicitud-taza-titulo">Solicita tu taza</h4>
+
+                    <p>
+                        Envíanos tu diseño y te contactaremos para
+                        revisar los detalles.
+                    </p>
+
+                    <label for="solicitud-taza-nombre">Tu nombre</label>
+                    <input
+                        id="solicitud-taza-nombre"
+                        name="nombreCliente"
+                        type="text"
+                        autocomplete="name"
+                        maxlength="120"
+                        required
+                    >
+
+                    <label for="solicitud-taza-telefono">
+                        Teléfono o WhatsApp
+                    </label>
+                    <input
+                        id="solicitud-taza-telefono"
+                        name="telefonoCliente"
+                        type="tel"
+                        autocomplete="tel"
+                        maxlength="30"
+                        placeholder="+56 9 1234 5678"
+                        required
+                    >
+
+                    <label for="solicitud-taza-observaciones">
+                        Observaciones — opcional
+                    </label>
+                    <textarea
+                        id="solicitud-taza-observaciones"
+                        name="observaciones"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="Cuéntanos algún detalle de tu pedido."
+                    ></textarea>
+
+                    <small>
+                        Usaremos tu foto y sus ajustes para preparar
+                        esta solicitud.
+                    </small>
+
+                    <button
+                        id="solicitud-taza-enviar"
+                        class="btn-principal"
+                        type="submit"
+                        disabled
+                    >
+                        Enviar solicitud
+                    </button>
+
+                    <p
+                        id="solicitud-taza-mensaje"
+                        class="personalizador-mensaje"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+                    <a
+                        id="solicitud-taza-whatsapp"
+                        class="btn-wsp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                    >
+                        Continuar por WhatsApp
+                    </a>
+                </form>
             </div>
         </section>
 
@@ -1148,6 +1225,7 @@
     <script src="js/script.js"></script>
     <script src="js/mockup-taza.js"></script>
     <script src="js/personalizador-tazas.js"></script>
+    <script src="js/solicitudes-tazas.js"></script>
     <script src="js/tazas.js"></script>
     <script type="module" src="js/integracion-tazas-3d.js"></script>
     <script async src="https://www.tiktok.com/embed.js"></script>

@@ -137,3 +137,39 @@
     align-items: center;
     gap: 12px;
 }
+
+/* Datos de contacto para solicitar el diseño seleccionado. */
+.solicitud-taza {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    margin-top: 18px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.solicitud-taza h4 {
+    margin: 0;
+    font: 400 26px/1.2 var(--serif);
+    color: var(--color-vino);
+}
+
+.solicitud-taza input,
+.solicitud-taza textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font: inherit;
+}
+
+.solicitud-taza textarea {
+    resize: vertical;
+}
+
+.solicitud-taza button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
