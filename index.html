@@ -35,6 +35,14 @@
     <link rel="stylesheet" href="css/style-v2.css">
     <link rel="stylesheet" href="css/tazas.css">
     <link rel="stylesheet" href="css/personalizador-tazas.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 <body>
 
@@ -122,6 +130,24 @@
             <a class="categoria-card" href="#confecciones">
                 <img src="assets/img/confecciones/punos/puno-blanco-rosado.jpeg" alt="Puños artesanales en blanco y rosado confeccionados por BeaGi" loading="lazy" decoding="async" width="1122" height="1402">
                 <div class="categoria-info"><div><h3>Confecciones</h3><p>Pequeños detalles, hechos a mano y con cariño.</p></div><span aria-hidden="true">↗</span></div>
+            </a>
+            <a class="categoria-card categoria-tazas" href="#tazas">
+                <img
+                    src="assets/img/tazas/portada-tazas.png"
+                    alt="Imagen ilustrativa de tazas con diseños florales y rosados"
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <div class="categoria-info">
+                    <div>
+                        <h3>Tazas personalizadas</h3>
+                        <p>Elige un diseño o prueba tu foto sobre una taza.</p>
+                    </div>
+                    <span aria-hidden="true">↗</span>
+                </div>
             </a>
             <!-- Polerones generacionales: presentación del nuevo servicio. -->
             <a class="categoria-card categoria-generacion" href="#polerones">
@@ -638,14 +664,13 @@
                             min="-50" max="50" step="1" value="0"
                         >
                     </label>
-
                     <div class="personalizador-botones">
                         <button
                             id="personalizador-restablecer"
                             class="btn-secundario"
                             type="button"
                         >
-                            Restablecer
+                            Restablecer diseño
                         </button>
                         <button
                             id="personalizador-quitar"
@@ -656,6 +681,21 @@
                         </button>
                     </div>
                 </fieldset>
+
+                <div class="personalizador-vista-acciones">
+                    <button
+                        id="personalizador-restablecer-vista"
+                        class="btn-secundario"
+                        type="button"
+                        disabled
+                    >
+                        Restablecer vista
+                    </button>
+
+                    <small id="personalizador-ayuda-3d" role="status">
+                        Preparando vista 3D…
+                    </small>
+                </div>
 
                 <p
                     id="personalizador-mensaje"
@@ -1106,8 +1146,10 @@
     <script src="js/productos.js"></script>
     <script src="js/confecciones.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/mockup-taza.js"></script>
     <script src="js/personalizador-tazas.js"></script>
     <script src="js/tazas.js"></script>
+    <script type="module" src="js/integracion-tazas-3d.js"></script>
     <script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>

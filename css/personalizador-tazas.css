@@ -91,3 +91,49 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* El lienzo conserva su proporción al cambiar el ancho de pantalla. */
+.mockup-taza-lienzo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.personalizador-vista:has(.mockup-taza-lienzo) {
+    align-self: start;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.personalizador-vista {
+    position: relative;
+}
+
+.personalizador-vista.vista-3d-activa {
+    display: block;
+    aspect-ratio: 1.1;
+    min-height: 300px;
+}
+
+.visor-taza-superficie {
+    position: absolute;
+    inset: 0;
+}
+
+.visor-taza-superficie canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+.visor-taza-superficie canvas:active {
+    cursor: grabbing;
+}
+
+.personalizador-vista-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}

@@ -366,6 +366,24 @@ body.modal-abierto, body.panel-abierto { overflow: hidden; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* Tres categorías principales en escritorio. */
+@media (min-width: 1000px) {
+    #categorias .categorias-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tazas ocupa una fila completa en pantallas pequeñas. */
+@media (max-width: 999px) {
+    #categorias .categoria-tazas {
+        grid-column: 1 / -1;
+    }
+}
+
+.categoria-tazas > img {
+    object-position: 50% 55%;
+}
+
 /* Movimiento editorial y navegación comercial BeaGi. */
 .franja-info { position: relative; overflow: hidden; background: var(--color-vino); color: var(--color-crema); padding: 7px 0; font-size: 10px; letter-spacing: 1.5px; }
 .franja-pista { display: flex; width: max-content; animation: franja 48s linear infinite; }

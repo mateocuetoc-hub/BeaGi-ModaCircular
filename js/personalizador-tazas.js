@@ -24,6 +24,21 @@
         return;
     }
 
+    // Creamos la vista de cerámica y conservamos el SVG como alternativa.
+    const contenedorVista = zona.querySelector(".personalizador-vista");
+    const mockup = window.crearMockupTaza?.(contenedorVista);
+
+    if (mockup) {
+        const vistaAnterior = contenedorVista.querySelector("svg");
+
+        if (vistaAnterior) {
+            vistaAnterior.setAttribute("hidden", "");
+        }
+
+        contenedorVista.appendChild(mockup.lienzo);
+    }
+
+    let imagenMockup = null;
     let versionImagen = 0;
 
     function mostrarMensaje(texto, esError = false) {
@@ -33,16 +48,39 @@
 
     function actualizarVista() {
         const zoom = Number(escala.value);
-        const x = Number(horizontal.value) * 224 / 100;
-        const y = Number(vertical.value) * 160 / 100;
+        const posicionHorizontal = Number(horizontal.value);
+        const posicionVertical = Number(vertical.value);
 
-        foto.setAttribute(
-            "transform",
-            "translate(" + x + " " + y + ") "
-            + "translate(300 238) scale(" + zoom + ") translate(-300 -238)"
-        );
+        // Conservamos la vista 2D si no se puede abrir el visor 3D.
+        if (!contenedorVista.classList.contains("vista-3d-activa")) {
+            const x = posicionHorizontal * 224 / 100;
+            const y = posicionVertical * 160 / 100;
+
+            foto.setAttribute(
+                "transform",
+                "translate(" + x + " " + y + ") "
+                + "translate(300 238) scale(" + zoom + ") translate(-300 -238)"
+            );
+
+            mockup?.dibujarDiseno(
+                imagenMockup,
+                zoom,
+                posicionHorizontal,
+                posicionVertical
+            );
+        }
 
         valorEscala.textContent = Math.round(zoom * 100) + "%";
+
+        // Compartimos la foto y sus ajustes con el visor.
+        document.dispatchEvent(new CustomEvent("beagi:personalizacion-cambiada", {
+            detail: {
+                imagen: imagenMockup,
+                escala: zoom,
+                horizontal: posicionHorizontal * 3.6,
+                vertical: posicionVertical * 2
+            }
+        }));
     }
 
     function reiniciarAjustes() {
@@ -54,6 +92,7 @@
 
     function vaciar() {
         versionImagen++;
+        imagenMockup = null;
         archivo.value = "";
         foto.removeAttribute("href");
         placeholder.style.display = "";
@@ -64,18 +103,26 @@
 
     function prepararCarga() {
         const version = ++versionImagen;
+
+        imagenMockup = null;
+        actualizarVista();
+
         ajustes.disabled = true;
         foto.removeAttribute("href");
         placeholder.style.display = "";
+
         mostrarMensaje("Preparando imagen...");
         return version;
     }
 
     function cargarImagen(fuente, nombre, version) {
         const comprobacion = new Image();
+        comprobacion.crossOrigin = "anonymous";
 
         comprobacion.onload = () => {
             if (version !== versionImagen) return;
+
+            imagenMockup = comprobacion;
 
             foto.setAttribute("href", fuente);
             placeholder.style.display = "none";
@@ -169,6 +216,11 @@
 
     restablecer.addEventListener("click", reiniciarAjustes);
     quitar.addEventListener("click", vaciar);
+
+    document.addEventListener(
+        "beagi:solicitar-personalizacion",
+        actualizarVista
+    );
 
     vaciar();
 })();
