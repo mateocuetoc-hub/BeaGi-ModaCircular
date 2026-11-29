@@ -366,6 +366,24 @@ body.modal-abierto, body.panel-abierto { overflow: hidden; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* Tres categorías principales en escritorio. */
+@media (min-width: 1000px) {
+    #categorias .categorias-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tazas ocupa una fila completa en pantallas pequeñas. */
+@media (max-width: 999px) {
+    #categorias .categoria-tazas {
+        grid-column: 1 / -1;
+    }
+}
+
+.categoria-tazas > img {
+    object-position: 50% 55%;
+}
+
 /* Movimiento editorial y navegación comercial BeaGi. */
 .franja-info { position: relative; overflow: hidden; background: var(--color-vino); color: var(--color-crema); padding: 7px 0; font-size: 10px; letter-spacing: 1.5px; }
 .franja-pista { display: flex; width: max-content; animation: franja 48s linear infinite; }
@@ -693,5 +711,79 @@ main { overflow-x: clip; }
 
     .generacion-ilustracion svg {
         width: 220px;
+    }
+}
+
+/* Distribución del menú al incorporar el catálogo de tazas. */
+@media (min-width: 769px) {
+    .nav-links {
+        grid-template-columns:
+            auto auto minmax(0, 1fr) 150px auto auto auto 200px;
+    }
+
+    .nav-links > li {
+        grid-row: 1;
+    }
+
+    .nav-links > li:has(> a[href="#catalogo"]) {
+        grid-column: 1;
+    }
+
+    .nav-links > li:has(> a[href="#confecciones"]) {
+        grid-column: 2;
+    }
+
+    .nav-links > li:has(> a[href="#tazas"]) {
+        grid-column: 3;
+    }
+
+    .nav-links > li:has(> a[href="#lives-tiktok"]) {
+        grid-column: 5;
+    }
+
+    .nav-links > li:has(> a[href="#nosotros"]) {
+        grid-column: 6;
+    }
+
+    .nav-links > li:has(> a[href="#contacto"]) {
+        grid-column: 7;
+    }
+}
+
+/* En pantallas intermedias dejamos espacio para buscar y favoritos. */
+@media (min-width: 769px) and (max-width: 1199px) {
+    .navbar {
+        display: flex;
+        height: auto;
+        min-height: 88px;
+        padding: 12px 200px 12px 24px;
+        gap: 18px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        min-width: 0;
+        gap: 8px 12px;
+        margin: 0;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .abrir-busqueda {
+        right: 140px;
+    }
+
+    .header .btn-favoritos-panel {
+        top: 22px;
+    }
+
+    .header-compact .navbar {
+        height: auto;
     }
 }

@@ -12,6 +12,14 @@
     <title>Administración | BeaGi Moda Circular</title>
 
     <link rel="stylesheet" href="css/admin.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 
 <body>
@@ -38,7 +46,7 @@
                 </p>
             </div>
 
-            <form id="formulario-login" class="formulario-login">
+            <form id="formulario-login" class="formulario-login" method="post">
                 <div class="campo">
                     <label for="usuario">Usuario</label>
 
@@ -99,6 +107,14 @@
 
                 <button type="button" data-seccion="categorias">
                     Categorías
+                </button>
+
+                <button type="button" data-seccion="tazas">
+                    Diseños de tazas
+                </button>
+
+                <button type="button" data-seccion="solicitudes-tazas">
+                    Solicitudes de tazas
                 </button>
 
                 <button type="button" data-seccion="pedidos">
@@ -420,6 +436,212 @@
                 </section>
 
                 <section
+                    id="seccion-tazas"
+                    class="seccion-admin"
+                    data-contenido-seccion="tazas"
+                    aria-labelledby="titulo-tazas"
+                    hidden
+                >
+                    <header class="encabezado-seccion">
+                        <div>
+                            <span class="seccion-etiqueta">Sublimación</span>
+                            <h2 id="titulo-tazas">Diseños de tazas</h2>
+                            <p>
+                                Sube un diseño para mostrarlo en el catálogo.
+                            </p>
+                        </div>
+                    </header>
+
+                    <form
+                        id="formulario-diseno-taza"
+                        class="formulario-producto tarjeta-formulario-producto"
+                        method="post"
+                        enctype="multipart/form-data"
+                    >
+                        <div class="campo">
+                            <label for="taza-nombre">Nombre del diseño</label>
+                            <input
+                                id="taza-nombre"
+                                name="nombre"
+                                type="text"
+                                maxlength="120"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="taza-descripcion">
+                                Descripción
+                                <span class="campo-opcional">(opcional)</span>
+                            </label>
+                            <textarea
+                                id="taza-descripcion"
+                                name="descripcion"
+                                maxlength="500"
+                                rows="3"
+                            ></textarea>
+                        </div>
+
+                        <div class="imagenes-producto">
+                            <label for="taza-imagen">Imagen del diseño</label>
+                            <input
+                                id="taza-imagen"
+                                name="imagen"
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                aria-describedby="ayuda-taza-imagen"
+                                required
+                            >
+                            <p id="ayuda-taza-imagen">
+                                JPG, PNG o WebP. Tamaño máximo: 8 MB.
+                            </p>
+
+                            <div
+                                id="vista-previa-diseno-taza"
+                                class="vista-previa-imagenes-producto"
+                            ></div>
+                        </div>
+
+                        <div class="acciones-formulario-producto">
+                            <button
+                                id="boton-publicar-diseno"
+                                class="boton-guardar-producto"
+                                type="submit"
+                                disabled
+                            >
+                                Publicar diseño
+                            </button>
+                        </div>
+
+                        <p
+                            id="mensaje-diseno-taza"
+                            class="mensaje-formulario-producto"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+                    </form>
+
+                    <div id="listado-disenos-tazas"></div>
+                </section>
+
+                <section
+                    id="seccion-solicitudes-tazas"
+                    class="seccion-admin"
+                    data-contenido-seccion="solicitudes-tazas"
+                    aria-labelledby="titulo-solicitudes-tazas"
+                    hidden
+                >
+                    <header class="encabezado-seccion">
+                        <div>
+                            <span class="seccion-etiqueta">Clientes</span>
+                            <h2 id="titulo-solicitudes-tazas">
+                                Solicitudes de tazas
+                            </h2>
+                            <p>
+                                Revisa el diseño elegido y descarga la
+                                imagen original para preparar la impresión.
+                            </p>
+                        </div>
+
+                        <button
+                            id="solicitudes-tazas-actualizar"
+                            class="boton-secundario"
+                            type="button"
+                        >
+                            Actualizar
+                        </button>
+                    </header>
+
+                    <form
+                        id="formulario-buscar-solicitud-taza"
+                        class="solicitudes-tazas-busqueda"
+                    >
+                        <label for="solicitud-taza-numero">
+                            Buscar por número
+                            <input
+                                id="solicitud-taza-numero"
+                                type="number"
+                                min="1"
+                                max="9007199254740991"
+                                step="1"
+                                inputmode="numeric"
+                                placeholder="Ejemplo: 2"
+                                required
+                            >
+                        </label>
+
+                        <button class="boton-secundario" type="submit">
+                            Abrir solicitud
+                        </button>
+                    </form>
+
+                    <p
+                        id="estado-solicitudes-tazas"
+                        class="mensaje-formulario-producto"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <div class="solicitudes-tazas-grid">
+                        <div
+                            id="listado-solicitudes-tazas"
+                            class="solicitudes-tazas-listado"
+                        ></div>
+
+                        <article
+                            id="detalle-solicitud-taza"
+                            class="solicitud-taza-detalle"
+                            aria-labelledby="titulo-solicitud-taza"
+                            hidden
+                        >
+                            <h3 id="titulo-solicitud-taza" tabindex="-1"></h3>
+                            <p id="datos-solicitud-taza"></p>
+
+                            <h4>Observaciones</h4>
+                            <p id="observaciones-solicitud-taza"></p>
+
+                            <div
+                                id="visor-solicitud-taza"
+                                class="solicitud-taza-visor"
+                            ></div>
+
+                            <img
+                                id="original-solicitud-taza"
+                                class="solicitud-taza-original"
+                                alt="Imagen original enviada para esta solicitud"
+                                hidden
+                            >
+
+                            <p
+                                id="estado-imagen-solicitud-taza"
+                                class="mensaje-formulario-producto"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+
+                            <div class="solicitud-taza-acciones">
+                                <a
+                                    id="descargar-imagen-solicitud-taza"
+                                    class="boton-secundario"
+                                    hidden
+                                >
+                                    Descargar imagen original
+                                </a>
+
+                                <button
+                                    id="restablecer-vista-solicitud-taza"
+                                    class="boton-secundario"
+                                    type="button"
+                                    disabled
+                                >
+                                    Restablecer vista
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section
                     id="seccion-categorias"
                     class="seccion-admin"
                     data-contenido-seccion="categorias"
@@ -454,6 +676,8 @@
     </main>
 
     <script src="js/config.js"></script>
+    <script src="js/admin-tazas.js"></script>
+    <script src="js/admin-solicitudes-tazas.js"></script>
     <script src="js/admin.js"></script>
 </body>
 </html>

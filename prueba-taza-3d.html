@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BeaGi · Prueba de taza 3D</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #fffdfb;
+            color: #2d2322;
+            font: 16px/1.6 Arial, sans-serif;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        h1 { color: #5a1f2a; }
+
+        #visor-taza-3d {
+            height: clamp(340px, 70vh, 650px);
+            border: 1px solid #e7dcd6;
+        }
+
+        #visor-taza-3d canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+
+        .ajustes-diseno {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+            padding: 16px;
+            border: 1px solid #e7dcd6;
+        }
+
+        .ajustes-diseno label {
+            display: grid;
+            gap: 8px;
+        }
+
+        .ajustes-diseno input {
+            width: 100%;
+        }
+
+        .ajustes-diseno button {
+            grid-column: 1 / -1;
+            justify-self: start;
+            margin-top: 0;
+        }
+
+        @media (max-width: 700px) {
+            .ajustes-diseno {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- La librería y sus complementos usan la misma versión. -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <main>
+        <h1>Tu taza en 3D</h1>
+        <label for="foto-taza-3d">Probar una foto:</label>
+        <input
+            id="foto-taza-3d"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            disabled
+        >
+        <p id="estado-visor" role="status">Preparando la vista…</p>
+
+        <fieldset id="ajustes-diseno-3d" class="ajustes-diseno" disabled>
+            <legend>Ajustar diseño</legend>
+
+            <label>
+                Tamaño
+                <output id="valor-escala-3d">100%</output>
+                <input
+                    id="escala-diseno-3d"
+                    type="range"
+                    min="0.5" max="3" step="0.05" value="1"
+                >
+            </label>
+
+            <label>
+                Posición alrededor de la taza
+                <output id="valor-horizontal-3d">0°</output>
+                <input
+                    id="horizontal-diseno-3d"
+                    type="range"
+                    min="-180" max="180" step="1" value="0"
+                >
+            </label>
+
+            <label>
+                Posición vertical
+                <output id="valor-vertical-3d">0%</output>
+                <input
+                    id="vertical-diseno-3d"
+                    type="range"
+                    min="-100" max="100" step="1" value="0"
+                >
+            </label>
+
+            <button id="restablecer-diseno-3d" type="button">
+                Restablecer diseño
+            </button>
+        </fieldset>
+
+        <div id="visor-taza-3d"></div>
+
+        <button id="reiniciar-vista" type="button" disabled>
+            Restablecer vista
+        </button>
+        <button id="quitar-diseno" type="button" disabled>
+            Quitar diseño
+        </button>
+    </main>
+
+    <script type="module">
+        const estado = document.getElementById("estado-visor");
+        const boton = document.getElementById("reiniciar-vista");
+        const campoFoto = document.getElementById("foto-taza-3d");
+        const botonQuitar = document.getElementById("quitar-diseno");
+
+        let versionCarga = 0;
+
+        try {
+            const { crearVisorTaza3D } = await import("./js/visor-taza-3d.js");
+
+            const visor = crearVisorTaza3D(
+                document.getElementById("visor-taza-3d")
+            );
+
+            const panelAjustes = document.getElementById("ajustes-diseno-3d");
+            const escalaDiseno = document.getElementById("escala-diseno-3d");
+            const horizontalDiseno = document.getElementById("horizontal-diseno-3d");
+            const verticalDiseno = document.getElementById("vertical-diseno-3d");
+
+            function actualizarValoresDiseno() {
+                document.getElementById("valor-escala-3d").textContent =
+                    Math.round(Number(escalaDiseno.value) * 100) + "%";
+
+                document.getElementById("valor-horizontal-3d").textContent =
+                    horizontalDiseno.value + "°";
+
+                document.getElementById("valor-vertical-3d").textContent =
+                    verticalDiseno.value + "%";
+            }
+
+            function reiniciarControlesDiseno() {
+                escalaDiseno.value = "1";
+                horizontalDiseno.value = "0";
+                verticalDiseno.value = "0";
+                actualizarValoresDiseno();
+            }
+
+            function aplicarAjustesDiseno() {
+                visor.ajustarDiseno(
+                    Number(escalaDiseno.value),
+                    Number(horizontalDiseno.value),
+                    Number(verticalDiseno.value)
+                );
+
+                actualizarValoresDiseno();
+            }
+
+            [escalaDiseno, horizontalDiseno, verticalDiseno].forEach((control) => {
+                control.addEventListener("input", aplicarAjustesDiseno);
+            });
+
+            document.getElementById("restablecer-diseno-3d")
+                .addEventListener("click", () => {
+                    visor.restablecerDiseno();
+                    reiniciarControlesDiseno();
+                });
+
+            reiniciarControlesDiseno();
+
+            boton.disabled = false;
+            campoFoto.disabled = false;
+
+            boton.addEventListener("click", () => visor.reiniciar());
+
+            campoFoto.addEventListener("change", async () => {
+                const archivo = campoFoto.files[0];
+                if (!archivo) return;
+
+                const version = ++versionCarga;
+                const tipos = ["image/jpeg", "image/png", "image/webp"];
+
+                if (
+                    !tipos.includes(archivo.type)
+                    || !archivo.size
+                    || archivo.size > 8 * 1024 * 1024
+                ) {
+                    estado.textContent = "Selecciona un JPG, PNG o WebP de hasta 8 MB.";
+                    campoFoto.value = "";
+                    return;
+                }
+
+                const urlTemporal = URL.createObjectURL(archivo);
+                estado.textContent = "Preparando tu diseño…";
+
+                try {
+                    const imagen = new Image();
+                    imagen.src = urlTemporal;
+                    await imagen.decode();
+
+                    // Evitamos mostrar una selección anterior que termine tarde.
+                    if (version !== versionCarga) return;
+
+                    visor.establecerDiseno(imagen);
+                    reiniciarControlesDiseno();
+                    panelAjustes.disabled = false;
+                    botonQuitar.disabled = false;
+
+                    estado.textContent =
+                        "Diseño listo. Gira la taza para verlo desde otros ángulos.";
+                } catch (error) {
+                    if (version !== versionCarga) return;
+
+                    campoFoto.value = "";
+                    estado.textContent = "No pudimos abrir esa imagen.";
+                    console.error("Error al preparar el diseño:", error);
+                } finally {
+                    URL.revokeObjectURL(urlTemporal);
+                }
+            });
+
+            botonQuitar.addEventListener("click", () => {
+                versionCarga++;
+                campoFoto.value = "";
+
+                visor.establecerDiseno(null);
+                reiniciarControlesDiseno();
+                panelAjustes.disabled = true;
+                botonQuitar.disabled = true;
+
+                estado.textContent =
+                    "Arrastra para girar. Usa la rueda para acercar o alejar.";
+            });
+
+            estado.textContent =
+                "Selecciona una foto. Arrastra para girar y usa la rueda para acercar.";
+        } catch (error) {
+            estado.textContent = "No pudimos abrir la vista 3D.";
+            console.error("Error del visor de tazas:", error);
+        }
+    </script>
+</body>
+</html>

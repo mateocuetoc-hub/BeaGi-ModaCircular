@@ -398,6 +398,13 @@ function obtenerDescripcionFiltros(cantidad) {
     return `Mostrando ${cantidad} abrigos · ${partes.join(" · ")}`;
 }
 
+// Las tarjetas usan fotos ligeras; la vista de detalle conserva la imagen original.
+const imagenTarjeta = (url) =>
+    url.replace(
+        /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/,
+        "$1c_limit,w_600/f_auto/q_auto/"
+    );
+
 function renderizarAbrigos(listaAbrigos) {
     if (!contenedorProductos) {
         return;
@@ -434,11 +441,11 @@ function renderizarAbrigos(listaAbrigos) {
 
         producto.innerHTML = `
             <div class="producto-imagen">
-                ${imagenes.length > 1 ? `<img class="producto-foto-secundaria" loading="lazy" decoding="async" src="${imagenes[1]}" alt="" aria-hidden="true">` : ""}
+                ${imagenes.length > 1 ? `<img class="producto-foto-secundaria" loading="lazy" decoding="async" src="${imagenTarjeta(imagenes[1])}" alt="" aria-hidden="true">` : ""}
                 <button type="button" class="btn-detalle vista-rapida" data-id="${abrigo.id}">Vista rápida</button>
                 ${
                     imagenPrincipal
-                        ? `<img loading="lazy" decoding="async" src="${imagenPrincipal}" alt="${abrigo.nombre}">`
+                        ? `<img loading="lazy" decoding="async" src="${imagenTarjeta(imagenPrincipal)}" alt="${abrigo.nombre}">`
                         : `<div class="imagen-placeholder">Foto pendiente</div>`
                 }
 
@@ -823,14 +830,14 @@ function renderizarNovedades() {
 
         card.innerHTML = `
             <div class="novedad-imagen producto-imagen">
-                ${imagenes.length > 1 ? `<img class="producto-foto-secundaria" loading="lazy" decoding="async" src="${imagenes[1]}" alt="" aria-hidden="true">` : ""}
+                ${imagenes.length > 1 ? `<img class="producto-foto-secundaria" loading="lazy" decoding="async" src="${imagenTarjeta(imagenes[1])}" alt="" aria-hidden="true">` : ""}
                 <button type="button" class="btn-detalle vista-rapida" data-id="${abrigo.id}">Vista rápida</button>
                 <button type="button" class="btn-favorito ${favoritos.has(abrigo.id) ? "activo" : ""}" data-id="${abrigo.id}" aria-label="Favorito: ${abrigo.nombre}" aria-pressed="${favoritos.has(abrigo.id)}">${favoritos.has(abrigo.id) ? "♥" : "♡"}</button>
                 <span class="badge-disponibilidad ${disponibilidad.clase}">${disponibilidad.texto}</span>
                 ${imagenes.length > 1 ? `<span class="badge-fotos">${imagenes.length} fotos</span>` : ""}
                 ${
                     imagenPrincipal
-                        ? `<img loading="lazy" decoding="async" src="${imagenPrincipal}" alt="${abrigo.nombre}">`
+                        ? `<img loading="lazy" decoding="async" src="${imagenTarjeta(imagenPrincipal)}" alt="${abrigo.nombre}">`
                         : `<div class="imagen-placeholder">Foto pendiente</div>`
                 }
 
@@ -1728,6 +1735,11 @@ const mobilePagesConfig = [
         selectors: ["#polerones"],
     },
     {
+        id: "tazas",
+        label: "Tazas",
+        selectors: ["#tazas"],
+    },
+    {
         id: "inicio",
         label: "Inicio",
         selectors: [
@@ -1760,6 +1772,7 @@ function esVistaMovilBeaGi() {
 }
 
 function obtenerPaginaPorHash(hash) {
+    if (hash === "#tazas") return "tazas";
     if (hash === "#polerones") return "polerones";
 
     const limpio = hash.replace("#", "");
@@ -1932,6 +1945,7 @@ function configurarModoAppMovil() {
                 lives: "#lives-tiktok",
                 preguntas: "#preguntas-frecuentes",
                 polerones: "#polerones",
+                tazas: "#tazas",
             };
             navegarMovil(hashes[boton.dataset.mobilePage]);
         });
@@ -2007,6 +2021,10 @@ const desktopPagesConfig = [
         selectors: ["#polerones"],
     },
     {
+        id: "tazas",
+        selectors: ["#tazas"],
+    },
+    {
         id: "inicio",
         selectors: [
             "#inicio",
@@ -2036,6 +2054,7 @@ function esVistaEscritorioBeaGi() {
 }
 
 function obtenerVistaEscritorioPorHash(hash) {
+    if (hash === "#tazas") return "tazas";
     if (hash === "#polerones") return "polerones";
 
     const id = hash.replace("#", "");

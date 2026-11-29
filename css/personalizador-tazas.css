@@ -1,0 +1,175 @@
+/* Vista previa y ajustes del diseño sobre la taza. */
+.personalizador-taza {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+    margin: 32px 0 48px;
+    padding: clamp(16px, 3vw, 32px);
+    border: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+}
+
+.personalizador-vista {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 300px;
+    border: 1px solid var(--color-borde);
+    background: radial-gradient(ellipse at center, #fff, var(--color-crema));
+}
+
+.personalizador-vista svg {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+}
+
+.personalizador-controles {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    gap: 14px;
+}
+
+.personalizador-controles input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-borde);
+}
+
+.personalizador-controles fieldset {
+    display: grid;
+    min-width: 0;
+    gap: 14px;
+    margin: 0;
+    padding: 16px 0;
+    border: 0;
+}
+
+.personalizador-controles fieldset:disabled {
+    opacity: 0.55;
+}
+
+.personalizador-controles legend {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.personalizador-rango {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+}
+
+.personalizador-rango input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--color-vino);
+}
+
+.personalizador-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.personalizador-mensaje {
+    min-height: 24px;
+}
+
+.personalizador-mensaje.es-error {
+    color: #a32f34;
+}
+
+.taza-probar {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .personalizador-taza {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* El lienzo conserva su proporción al cambiar el ancho de pantalla. */
+.mockup-taza-lienzo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.personalizador-vista:has(.mockup-taza-lienzo) {
+    align-self: start;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.personalizador-vista {
+    position: relative;
+}
+
+.personalizador-vista.vista-3d-activa {
+    display: block;
+    aspect-ratio: 1.1;
+    min-height: 300px;
+}
+
+.visor-taza-superficie {
+    position: absolute;
+    inset: 0;
+}
+
+.visor-taza-superficie canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+.visor-taza-superficie canvas:active {
+    cursor: grabbing;
+}
+
+.personalizador-vista-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Datos de contacto para solicitar el diseño seleccionado. */
+.solicitud-taza {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    margin-top: 18px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.solicitud-taza h4 {
+    margin: 0;
+    font: 400 26px/1.2 var(--serif);
+    color: var(--color-vino);
+}
+
+.solicitud-taza input,
+.solicitud-taza textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font: inherit;
+}
+
+.solicitud-taza textarea {
+    resize: vertical;
+}
+
+.solicitud-taza button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

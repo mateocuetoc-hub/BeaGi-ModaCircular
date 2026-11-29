@@ -107,6 +107,30 @@
     });
 
     let autorizacionAdmin = "";
+    const panelTazas = window.crearPanelTazas({
+        apiBaseUrl,
+        obtenerAutorizacion: () => autorizacionAdmin,
+        alExpirarSesion: () => {
+            cerrarSesion();
+            mostrarMensaje(
+                "Vuelve a iniciar sesión para continuar.",
+                "error"
+            );
+        }
+    });
+
+    const panelSolicitudesTazas = window.crearPanelSolicitudesTazas({
+        apiBaseUrl,
+        obtenerAutorizacion: () => autorizacionAdmin,
+        alExpirarSesion: () => {
+            cerrarSesion();
+            mostrarMensaje(
+                "Vuelve a iniciar sesión para continuar.",
+                "error"
+            );
+        }
+    });
+
     let productoEnEdicionId = null;
     let archivosImagenesSeleccionados = [];
     let imagenesProductoGuardadas = [];
@@ -169,6 +193,16 @@
             seccion.hidden =
                 seccion.dataset.contenidoSeccion !== nombreSeccion;
         });
+
+        if (nombreSeccion === "tazas") {
+            panelTazas.cargar();
+        }
+
+        if (nombreSeccion === "solicitudes-tazas") {
+            panelSolicitudesTazas.cargar();
+        } else {
+            panelSolicitudesTazas.limpiar();
+        }
     }
 
     function obtenerStock(producto) {
@@ -1111,6 +1145,8 @@
 
     function cerrarSesion() {
         autorizacionAdmin = "";
+        panelTazas.limpiar();
+        panelSolicitudesTazas.limpiar();
 
         cerrarFormularioProducto();
 
