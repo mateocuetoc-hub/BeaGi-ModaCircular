@@ -119,6 +119,18 @@
         }
     });
 
+    const panelSolicitudesTazas = window.crearPanelSolicitudesTazas({
+        apiBaseUrl,
+        obtenerAutorizacion: () => autorizacionAdmin,
+        alExpirarSesion: () => {
+            cerrarSesion();
+            mostrarMensaje(
+                "Vuelve a iniciar sesión para continuar.",
+                "error"
+            );
+        }
+    });
+
     let productoEnEdicionId = null;
     let archivosImagenesSeleccionados = [];
     let imagenesProductoGuardadas = [];
@@ -184,6 +196,12 @@
 
         if (nombreSeccion === "tazas") {
             panelTazas.cargar();
+        }
+
+        if (nombreSeccion === "solicitudes-tazas") {
+            panelSolicitudesTazas.cargar();
+        } else {
+            panelSolicitudesTazas.limpiar();
         }
     }
 
@@ -1128,6 +1146,7 @@
     function cerrarSesion() {
         autorizacionAdmin = "";
         panelTazas.limpiar();
+        panelSolicitudesTazas.limpiar();
 
         cerrarFormularioProducto();
 
