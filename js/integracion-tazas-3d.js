@@ -4,6 +4,30 @@ const contenedor = zona?.querySelector(".personalizador-vista");
 if (contenedor) {
     const botonVista = document.getElementById("personalizador-restablecer-vista");
     const ayuda = document.getElementById("personalizador-ayuda-3d");
+    const cabeceras = [
+        document.querySelector(".header"),
+        document.getElementById("mobile-section-switcher")
+    ].filter(Boolean);
+
+    function actualizarEspacioSuperior() {
+        const alto = cabeceras.reduce(
+            (total, elemento) => total + elemento.getBoundingClientRect().height,
+            0
+        );
+
+        zona.style.setProperty(
+            "--personalizador-top",
+            Math.ceil(alto + 8) + "px"
+        );
+    }
+
+    const observadorCabeceras = new ResizeObserver(actualizarEspacioSuperior);
+
+    cabeceras.forEach((elemento) => {
+        observadorCabeceras.observe(elemento);
+    });
+
+    actualizarEspacioSuperior();
 
     let visor = null;
     let iniciando = false;
