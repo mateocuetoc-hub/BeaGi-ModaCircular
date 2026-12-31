@@ -8,19 +8,6 @@ const modoPruebaPlantilla =
     && new URLSearchParams(window.location.search)
         .get("plantilla") === "v2";
 
-if (modoPruebaPlantilla) {
-    const formulario = document.getElementById("solicitud-taza-form");
-
-    if (formulario) {
-        formulario.hidden = true;
-
-        formulario.addEventListener("submit", (evento) => {
-            evento.preventDefault();
-            evento.stopImmediatePropagation();
-        }, true);
-    }
-}
-
 const zona = document.getElementById("personalizador-taza");
 const contenedor = zona?.querySelector(".personalizador-vista");
 
@@ -108,39 +95,68 @@ if (contenedor) {
     }
 
     function aplicarEstado() {
-        if (!visor || !ultimoEstado) return;
-
         if (modoPruebaPlantilla) {
+            plantillaActual = null;
+
+            if (botonDescargar) botonDescargar.disabled = true;
+            if (botonDescargarPDF) botonDescargarPDF.disabled = true;
+
+            document.dispatchEvent(new CustomEvent(
+                "beagi:plantilla-renderizada",
+                { detail: null }
+            ));
+
+            if (!visor || !ultimoEstado) return;
+
             if (!ultimoEstado.imagen) {
-                plantillaActual = null;
-
-                if (botonDescargar) botonDescargar.disabled = true;
-                if (botonDescargarPDF) botonDescargarPDF.disabled = true;
-
                 visor.establecerDiseno(null);
                 return;
             }
 
-            const plantilla = crearDisenoImpresion11oz(
-                ultimoEstado.imagen,
-                {
-                    escala: ultimoEstado.escala,
-                    horizontal: ultimoEstado.horizontal,
-                    vertical: ultimoEstado.vertical
+            try {
+                const plantilla = crearDisenoImpresion11oz(
+                    ultimoEstado.imagen,
+                    {
+                        escala: ultimoEstado.escala,
+                        horizontal: ultimoEstado.horizontal,
+                        vertical: ultimoEstado.vertical
+                    }
+                );
+
+                // Comprobamos que la imagen pueda exportarse.
+                plantilla.getContext("2d").getImageData(0, 0, 1, 1);
+
+                visor.establecerPlantillaImpresion(plantilla);
+                plantillaActual = plantilla;
+
+                if (botonDescargar) botonDescargar.disabled = false;
+
+                if (botonDescargarPDF) {
+                    botonDescargarPDF.disabled = generandoPDF;
                 }
-            );
 
-            visor.establecerPlantillaImpresion(plantilla);
+                document.dispatchEvent(new CustomEvent(
+                    "beagi:plantilla-renderizada",
+                    {
+                        detail: {
+                            versionPlantilla: "TAZA_11OZ_V2",
+                            fuente: ultimoEstado.imagen.src,
+                            escala: ultimoEstado.escala,
+                            horizontal: ultimoEstado.horizontal,
+                            vertical: ultimoEstado.vertical
+                        }
+                    }
+                ));
 
-            plantillaActual = plantilla;
-
-            if (botonDescargar) botonDescargar.disabled = false;
-            if (botonDescargarPDF) {
-                botonDescargarPDF.disabled = generandoPDF;
+            } catch (error) {
+                mostrarAyuda("No se pudo preparar la plantilla de impresión.");
+                console.error(error);
             }
 
             return;
         }
+
+        if (!visor || !ultimoEstado) return;
 
         if (ultimoEstado.imagen !== imagenAnterior) {
             visor.establecerDiseno(ultimoEstado.imagen);
