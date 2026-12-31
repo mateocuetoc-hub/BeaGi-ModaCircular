@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { PLANTILLA_TAZA_11OZ } from "./plantilla-taza.js";
 
 export function crearVisorTaza3D(contenedor) {
     const escena = new THREE.Scene();
@@ -282,6 +283,44 @@ export function crearVisorTaza3D(contenedor) {
         solicitarDibujo();
     }
 
+    function establecerPlantillaImpresion(plantilla) {
+        if (!(plantilla instanceof HTMLCanvasElement)) {
+            throw new Error("La plantilla no es válida.");
+        }
+
+        const circunferenciaCm = 26.5;
+
+        const anchoTextura = lienzoDiseno.width;
+        const altoTextura = lienzoDiseno.height;
+
+        const anchoZona = anchoTextura
+            * PLANTILLA_TAZA_11OZ.anchoCm
+            / circunferenciaCm;
+
+        const altoZona = anchoZona
+            * PLANTILLA_TAZA_11OZ.altoCm
+            / PLANTILLA_TAZA_11OZ.anchoCm;
+
+        const centroX = anchoTextura * 0.25;
+        const y = (altoTextura - altoZona) / 2;
+
+        contextoDiseno.fillStyle = "#ffffff";
+        contextoDiseno.fillRect(0, 0, anchoTextura, altoTextura);
+
+        for (const vuelta of [-1, 0, 1]) {
+            contextoDiseno.drawImage(
+                plantilla,
+                centroX + vuelta * anchoTextura - anchoZona / 2,
+                y,
+                anchoZona,
+                altoZona
+            );
+        }
+
+        texturaDiseno.needsUpdate = true;
+        solicitarDibujo();
+    }
+
     function restablecerDiseno() {
         ajustesDiseno.escala = 1;
         ajustesDiseno.horizontal = 0;
@@ -309,6 +348,7 @@ export function crearVisorTaza3D(contenedor) {
         establecerDiseno,
         ajustarDiseno,
         restablecerDiseno,
+        establecerPlantillaImpresion,
 
         reiniciar() {
             controles.reset();

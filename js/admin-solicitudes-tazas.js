@@ -2,6 +2,10 @@
     "use strict";
 
     const urlVisor = new URL("visor-taza-3d.js", document.currentScript.src).href;
+    const urlPlantilla = new URL(
+        "plantilla-taza.js",
+        document.currentScript.src
+    ).href;
 
     window.crearPanelSolicitudesTazas = ({
         apiBaseUrl, obtenerAutorizacion, alExpirarSesion
@@ -40,6 +44,62 @@
         let controlador = new AbortController();
         let urlImagen = "";
         let visor = null;
+        let exportacionTaza = null;
+
+        function crearBotonExportacion(texto) {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "boton-secundario";
+            boton.textContent = texto;
+            boton.hidden = true;
+            return boton;
+        }
+
+        const botonPNG = crearBotonExportacion("Descargar plantilla PNG");
+        const botonPDF = crearBotonExportacion("Descargar PDF A4");
+
+        descargar.after(botonPNG, botonPDF);
+
+        botonPNG.addEventListener("click", () => {
+            const actual = exportacionTaza;
+            if (!actual) return;
+
+            actual.plantilla.toBlob((archivo) => {
+                if (!archivo || exportacionTaza !== actual) return;
+
+                const url = URL.createObjectURL(archivo);
+                const enlace = document.createElement("a");
+
+                enlace.href = url;
+                enlace.download = "BeaGi-Solicitud-" + actual.id + ".png";
+
+                document.body.appendChild(enlace);
+                enlace.click();
+                enlace.remove();
+
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }, "image/png");
+        });
+
+        botonPDF.addEventListener("click", async () => {
+            const actual = exportacionTaza;
+            if (!actual || botonPDF.disabled) return;
+
+            botonPDF.disabled = true;
+
+            try {
+                await actual.descargarPDF(actual.plantilla);
+            } catch (error) {
+                if (exportacionTaza === actual) {
+                    estadoImagen.textContent = "No se pudo generar el PDF.";
+                }
+                console.error(error);
+            } finally {
+                if (exportacionTaza === actual) {
+                    botonPDF.disabled = false;
+                }
+            }
+        });
 
         function mostrarEstado(texto, error = false) {
             estado.textContent = texto;
@@ -54,6 +114,11 @@
         }
 
         function cerrarDetalle() {
+            exportacionTaza = null;
+            botonPNG.hidden = true;
+            botonPDF.hidden = true;
+            botonPDF.disabled = false;
+
             visor?.destruir();
             visor = null;
             superficie.replaceChildren();
@@ -131,7 +196,9 @@
                 descargar.download = "solicitud-taza-" + solicitud.id + "." + extension;
                 descargar.hidden = false;
 
-                if (solicitud.versionPlantilla !== "TAZA_11OZ_V1") {
+                if (!["TAZA_11OZ_V1", "TAZA_11OZ_V2"].includes(
+                    solicitud.versionPlantilla
+                )) {
                     estadoImagen.textContent = "Original disponible. Esta plantilla todavía no tiene vista 3D.";
                     return;
                 }
@@ -140,19 +207,46 @@
                     await original.decode();
                     if (signal.aborted) return;
 
+                    let plantilla = null;
+
+                    if (solicitud.versionPlantilla === "TAZA_11OZ_V2") {
+                        const modulo = await import(urlPlantilla);
+
+                        if (signal.aborted) return;
+
+                        plantilla = modulo.crearDisenoImpresion11oz(original, {
+                            escala: Number(solicitud.escala),
+                            horizontal: Number(solicitud.posicionHorizontal),
+                            vertical: Number(solicitud.posicionVertical)
+                        });
+
+                        exportacionTaza = {
+                            id: solicitud.id,
+                            plantilla,
+                            descargarPDF: modulo.descargarPDFImpresion11oz
+                        };
+
+                        botonPNG.hidden = false;
+                        botonPDF.hidden = false;
+                    }
+
                     const { crearVisorTaza3D } = await import(urlVisor);
                     if (signal.aborted) return;
 
                     superficie.hidden = false;
                     visor = crearVisorTaza3D(superficie);
-                    visor.establecerDiseno(original);
 
-                    // Los ajustes guardados ya utilizan las unidades del visor.
-                    visor.ajustarDiseno(
-                        Number(solicitud.escala),
-                        Number(solicitud.posicionHorizontal),
-                        Number(solicitud.posicionVertical)
-                    );
+                    if (plantilla) {
+                        visor.establecerPlantillaImpresion(plantilla);
+                    } else {
+                        visor.establecerDiseno(original);
+
+                        visor.ajustarDiseno(
+                            Number(solicitud.escala),
+                            Number(solicitud.posicionHorizontal),
+                            Number(solicitud.posicionVertical)
+                        );
+                    }
 
                     original.hidden = true;
                     restablecer.disabled = false;

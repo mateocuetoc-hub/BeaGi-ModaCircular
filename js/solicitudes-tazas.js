@@ -16,6 +16,30 @@
 
     let personalizacion = null;
     let enviando = false;
+    const modoV2 =
+        ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        && new URLSearchParams(window.location.search)
+            .get("plantilla") === "v2";
+
+    let plantillaRenderizada = null;
+
+    function seleccionLista() {
+        if (!personalizacion) return false;
+        if (!modoV2) return true;
+
+        const vista = plantillaRenderizada;
+
+        return vista?.versionPlantilla === "TAZA_11OZ_V2"
+            && vista.fuente === personalizacion.fuente
+            && vista.escala === personalizacion.escala
+            && vista.horizontal === personalizacion.horizontal
+            && vista.vertical === personalizacion.vertical;
+    }
+
+    document.addEventListener("beagi:plantilla-renderizada", (evento) => {
+        plantillaRenderizada = evento.detail;
+        actualizarBoton();
+    });
 
     function mostrarMensaje(texto, esError = false) {
         mensaje.textContent = texto;
@@ -23,7 +47,7 @@
     }
 
     function actualizarBoton() {
-        boton.disabled = enviando || !personalizacion;
+        boton.disabled = enviando || !seleccionLista();
         boton.textContent = enviando ? "Enviando…" : "Enviar solicitud";
     }
 
@@ -51,6 +75,14 @@
             return;
         }
 
+        if (!seleccionLista()) {
+            mostrarMensaje(
+                "Espera a que el diseño termine de actualizarse.",
+                true
+            );
+            return;
+        }
+
         // Conservamos la selección del momento del envío, aunque se edite después.
         const seleccion = { ...personalizacion };
         const datos = new FormData(formulario);
@@ -69,6 +101,10 @@
         datos.set("escala", String(seleccion.escala));
         datos.set("posicionHorizontal", String(seleccion.horizontal));
         datos.set("posicionVertical", String(seleccion.vertical));
+        datos.set(
+            "versionPlantilla",
+            modoV2 ? "TAZA_11OZ_V2" : "TAZA_11OZ_V1"
+        );
 
         enlaceWhatsApp.hidden = true;
         enlaceWhatsApp.removeAttribute("href");
