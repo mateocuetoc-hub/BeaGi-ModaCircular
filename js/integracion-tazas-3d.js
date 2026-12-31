@@ -1,3 +1,26 @@
+import {
+    crearDisenoImpresion11oz,
+    descargarPDFImpresion11oz
+} from "./plantilla-taza.js";
+
+const modoPruebaPlantilla =
+    ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    && new URLSearchParams(window.location.search)
+        .get("plantilla") === "v2";
+
+if (modoPruebaPlantilla) {
+    const formulario = document.getElementById("solicitud-taza-form");
+
+    if (formulario) {
+        formulario.hidden = true;
+
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            evento.stopImmediatePropagation();
+        }, true);
+    }
+}
+
 const zona = document.getElementById("personalizador-taza");
 const contenedor = zona?.querySelector(".personalizador-vista");
 
@@ -9,6 +32,76 @@ if (contenedor) {
     let iniciando = false;
     let ultimoEstado = null;
     let imagenAnterior;
+    let plantillaActual = null;
+    let botonDescargar = null;
+    let botonDescargarPDF = null;
+    let generandoPDF = false;
+
+    if (modoPruebaPlantilla) {
+        const ajustes = document.getElementById("personalizador-ajustes");
+
+        botonDescargar = document.createElement("button");
+        botonDescargar.type = "button";
+        botonDescargar.className = "btn-secundario";
+        botonDescargar.textContent = "Descargar plantilla de sublimación";
+        botonDescargar.disabled = true;
+
+        ajustes?.after(botonDescargar);
+
+        botonDescargarPDF = document.createElement("button");
+        botonDescargarPDF.type = "button";
+        botonDescargarPDF.className = "btn-secundario";
+        botonDescargarPDF.textContent = "Descargar PDF A4";
+        botonDescargarPDF.disabled = true;
+
+        botonDescargar.after(botonDescargarPDF);
+
+        botonDescargarPDF.addEventListener("click", async () => {
+            if (!plantillaActual || generandoPDF) return;
+
+            generandoPDF = true;
+            botonDescargarPDF.disabled = true;
+
+            try {
+                await descargarPDFImpresion11oz(plantillaActual);
+            } catch (error) {
+                mostrarAyuda("No se pudo generar el PDF.");
+                console.error(error);
+            } finally {
+                generandoPDF = false;
+                botonDescargarPDF.disabled = !plantillaActual;
+            }
+        });
+
+        botonDescargar.addEventListener("click", () => {
+            if (!plantillaActual) return;
+
+            try {
+                plantillaActual.toBlob((archivo) => {
+                    if (!archivo) {
+                        mostrarAyuda("No se pudo generar la plantilla.");
+                        return;
+                    }
+
+                    const url = URL.createObjectURL(archivo);
+                    const enlace = document.createElement("a");
+
+                    enlace.href = url;
+                    enlace.download = "BeaGi-Taza-19x8.5cm.png";
+
+                    document.body.appendChild(enlace);
+                    enlace.click();
+                    enlace.remove();
+
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                }, "image/png");
+
+            } catch (error) {
+                mostrarAyuda("No se pudo exportar la imagen.");
+                console.error(error);
+            }
+        });
+    }
 
     function mostrarAyuda(texto) {
         if (ayuda) ayuda.textContent = texto;
@@ -17,7 +110,38 @@ if (contenedor) {
     function aplicarEstado() {
         if (!visor || !ultimoEstado) return;
 
-        // Cambiar la posición no vuelve a cargar la foto.
+        if (modoPruebaPlantilla) {
+            if (!ultimoEstado.imagen) {
+                plantillaActual = null;
+
+                if (botonDescargar) botonDescargar.disabled = true;
+                if (botonDescargarPDF) botonDescargarPDF.disabled = true;
+
+                visor.establecerDiseno(null);
+                return;
+            }
+
+            const plantilla = crearDisenoImpresion11oz(
+                ultimoEstado.imagen,
+                {
+                    escala: ultimoEstado.escala,
+                    horizontal: ultimoEstado.horizontal,
+                    vertical: ultimoEstado.vertical
+                }
+            );
+
+            visor.establecerPlantillaImpresion(plantilla);
+
+            plantillaActual = plantilla;
+
+            if (botonDescargar) botonDescargar.disabled = false;
+            if (botonDescargarPDF) {
+                botonDescargarPDF.disabled = generandoPDF;
+            }
+
+            return;
+        }
+
         if (ultimoEstado.imagen !== imagenAnterior) {
             visor.establecerDiseno(ultimoEstado.imagen);
             imagenAnterior = ultimoEstado.imagen;
